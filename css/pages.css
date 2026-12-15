@@ -1242,3 +1242,9 @@ img.sim{filter:sepia(.55) saturate(.7) brightness(.9) contrast(.95)}
   .tx-pc-b .bt{flex:none;width:100%;justify-content:center}
   .gx-globe{margin-top:0}
 }
+
+/* treatment sub-tabs sit at the very top and hide while the main header is visible */
+.tx-sub{top:14px}
+.tx-sub-in{transition:transform .5s var(--ease),opacity .35s}
+.tx-sub.tuck .tx-sub-in{transform:translateY(-160%);opacity:0;pointer-events:none}
+@media (max-width:900px){.tx-sub{top:8px}}

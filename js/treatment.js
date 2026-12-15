@@ -126,6 +126,11 @@
     subLinks.forEach(a => a.addEventListener("click", e => { e.preventDefault(); goTo($(a.getAttribute("href")), -70); }));
     secs.forEach((s, k) => ScrollTrigger.create({ trigger: s, start: "top 45%", end: "bottom 45%", onToggle: x => x.isActive && subLinks.forEach((a, n) => a.classList.toggle("on", n === k)) }));
     ScrollTrigger.create({ trigger: "#ov", start: "top 60%", endTrigger: "#price", end: "bottom bottom", onUpdate: s => $("#txSubBar").style.transform = `scaleX(${s.progress})` });
+    // one bar at a time: while the tabs are stuck to the top, they tuck away whenever the main header is showing
+    const sub = $(".tx-sub"), hd = $("#hd");
+    const tuck = () => sub.classList.toggle("tuck", sub.getBoundingClientRect().top <= 20 && !hd.classList.contains("hide"));
+    addEventListener("scroll", tuck, { passive: true });
+    new MutationObserver(tuck).observe(hd, { attributes: true, attributeFilter: ["class"] });
     // hero entrance
     revealWords($(".tx-h"), "top 95%");
     if (!reduce) {
