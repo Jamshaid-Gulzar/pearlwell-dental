@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery: inside the clinic | Pearlwell Dental</title>
+<meta name="description" content="Photos and videos from inside Pearlwell Dental in San Diego: the clinic, the team, our technology and real patient moments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236FA3DC'/%3E%3Cpath d='M9.5 9.5c2-1.6 4.2-.8 6.5.2 2.3-1 4.5-1.8 6.5-.2 2.2 1.8 1.4 6-.2 9-1 1.9-1.1 5-2.6 5-1.7 0-1.6-4.3-3.7-4.3s-2 4.3-3.7 4.3c-1.5 0-1.6-3.1-2.6-5-1.6-3-2.4-7.2-.2-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=101">
+<link rel="stylesheet" href="css/pages.css?v=101">
+<script>
+  function phx(i){var f=i.parentNode;f.classList.add('ph');f.setAttribute('data-file',i.getAttribute('src'));i.remove()}
+  document.documentElement.classList.add('js');
+</script>
+</head>
+<body class="pg-body">
+
+<main id="top" class="pg">
+  <section class="gx-hero wrap">
+    <div class="gx-l">
+      <p class="kick">Gallery</p>
+      <h1 class="gx-h sp">Step inside <em>Pearlwell.</em></h1>
+      <p class="gx-p">Bright rooms, calm people and the kit that makes visits easier. Have a look around before you come in.</p>
+      <div class="gx-count"><span><b id="gxNP">0</b> photos</span><span>Point Loma, San Diego</span></div>
+    </div>
+    <figure class="gx-feat" id="gxFeat">
+      <img src="img/t-consult.jpg" alt="Dr. Carter talking a patient through her 3D scan in the consult room" onerror="phx(this)">
+      <figcaption class="gx-feat-t"><small>The consult room</small><b>Every plan starts with a chat</b></figcaption>
+    </figure>
+  </section>
+
+  <section class="gx-wall wrap">
+    <div class="gx-bar">
+      <div><p class="kick">Look around</p><h2 class="h2 sp">A world of <em>small moments.</em></h2></div>
+      <div class="gl-chips" id="gxChips" role="tablist" aria-label="Highlight photos"></div>
+    </div>
+    <div class="gx-globe" id="gxGlobe"></div>
+    <p class="gx-hint"><span>Drag to spin</span><span>Hover a photo to lift it</span><span>Click to open</span></p>
+  </section>
+
+  <section class="gl-cta wrap">
+    <div class="gl-cta-in">
+      <h2 class="h2 sp">See it <em>in person.</em></h2>
+      <p>The first visit is a conversation. Meet the team, see the rooms, and leave with a plan and a price.</p>
+      <div class="gl-cta-b"><button class="bt bt-lime bt-lg" data-book>Book a first visit <i class="bt-ar"></i></button><a class="bt bt-glass bt-lg" id="gxContact" href="#">Find us</a></div>
+    </div>
+  </section>
+</main>
+
+<div class="gx-lb" id="gxLb" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
+  <button class="gx-x" type="button" id="gxX" aria-label="Close"></button>
+  <button class="gx-nav gx-prev" type="button" id="gxPrev" aria-label="Previous"></button>
+  <figure class="gx-stage" id="gxStage"></figure>
+  <button class="gx-nav gx-next" type="button" id="gxNext" aria-label="Next"></button>
+  <p class="gx-cap" id="gxCap"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js?v=71"></script>
+<script src="js/layout.js?v=91"></script>
+<script src="js/media.js?v=100"></script>
+<script src="js/core.js?v=79"></script>
+</body>
+</html>

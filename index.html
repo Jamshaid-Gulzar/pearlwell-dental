@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pearlwell Dental | Modern Dentistry in San Diego</title>
+<meta name="description" content="Pearlwell Dental, San Diego: whitening, implants, clear aligners, veneers and family checkups. See your price first, then book online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236FA3DC'/%3E%3Cpath d='M9.5 9.5c2-1.6 4.2-.8 6.5.2 2.3-1 4.5-1.8 6.5-.2 2.2 1.8 1.4 6-0.2 9-1 1.9-1.1 5-2.6 5-1.7 0-1.6-4.3-3.7-4.3s-2 4.3-3.7 4.3c-1.5 0-1.6-3.1-2.6-5-1.6-3-2.4-7.2-.2-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=101">
+<script>
+  // missing image -> show a labelled placeholder (real images get dropped into /img later)
+  function phx(i){var f=i.parentNode;f.classList.add('ph');f.setAttribute('data-file',i.getAttribute('src'));i.remove()}
+  document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+
+<!-- Preloader: striped curtain -->
+<div class="pl" id="pl" aria-hidden="true">
+  <div class="pl-cam"><canvas id="plCv" class="pl-glow"></canvas></div>
+  <div class="pl-flash"></div>
+  <div class="pl-brand"><b>Pearlwell Dental</b><small>Restore your true smile</small></div>
+  <div class="pl-load">
+    <div class="pl-tools">
+      <i title="Mirror"><svg viewBox="0 0 24 24"><circle cx="15.5" cy="8.5" r="4.5"/><path d="M12.3 11.7L4 20"/></svg></i>
+      <i title="Probe"><svg viewBox="0 0 24 24"><path d="M4 20L15 9"/><path d="M15 9c1.5-1.5 4-1.2 4.6.6.4 1.4-.6 2.6-2 2.4"/></svg></i>
+      <i title="Tooth"><svg viewBox="0 0 24 24"><path d="M7 4c1.6-1.1 3.3-.5 5 .3 1.7-.8 3.4-1.4 5-.3 1.8 1.4 1.1 4.6-.2 7-.8 1.5-.9 4-2 4-1.3 0-1.2-3.3-2.8-3.3S10.2 15 8.9 15c-1.1 0-1.2-2.5-2-4C5.6 8.6 4.9 5.4 7 4z"/></svg></i>
+      <i title="Toothbrush"><svg viewBox="0 0 24 24"><path d="M3 21l11-11"/><rect x="13" y="3" width="8" height="5" rx="1.5" transform="rotate(45 17 5.5)"/></svg></i>
+    </div>
+    <div class="pl-track"><i class="pl-fill" id="plFill"></i><span class="pl-brush" id="plBrush"><svg viewBox="0 0 64 20"><rect x="0" y="12" width="40" height="5" rx="2.5" fill="#fff"/><rect x="38" y="10" width="20" height="7" rx="2" fill="#D9F36A"/><path d="M41 10V3M45 10V3M49 10V3M53 10V3M57 10V4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+    <b class="pl-pct" id="plPct">0%</b>
+  </div>
+</div>
+
+
+<!-- Header -->
+<main id="top">
+
+<!-- 1 HERO (pinned zoom into the tooth) -->
+<section class="hero" id="hero">
+  <div class="hero-box" id="heroBox">
+    <div class="hm" id="hm">
+      <img class="hm-img" src="img/hero-tooth.jpg" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+      <div class="hm-stage" id="hmStage">
+        <canvas class="hm-fx" id="hmFx" aria-hidden="true"></canvas>
+        <div class="hs hs-r hs-low" style="--x:70.6%;--y:28.3%">
+          <button class="hs-dot" aria-expanded="false" aria-label="What the jackhammer crew is doing"><i></i></button>
+          <div class="hs-card"><small>01 · Deep clean</small><b>Tartar removal</b><p>Ultrasonic scaling breaks up hardened buildup. No scraping.</p><button class="hs-cta" data-book="Checkup">Book a cleaning <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="hs hs-low" style="--x:63.2%;--y:21.8%">
+          <button class="hs-dot" aria-expanded="false" aria-label="What the water jet crew is doing"><i></i></button>
+          <div class="hs-card"><small>02 · Air-flow</small><b>Stain wash</b><p>Warm water and fine powder lift coffee and wine stains in minutes.</p><button class="hs-cta" data-book="Teeth whitening">Book whitening <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="hs" style="--x:79.6%;--y:51.3%">
+          <button class="hs-dot" aria-expanded="false" aria-label="What the polishing crew is doing"><i></i></button>
+          <div class="hs-card"><small>03 · Finish</small><b>Enamel polish</b><p>A glass-smooth surface that keeps new stains from sticking.</p><button class="hs-cta" data-book="Checkup">Book a cleaning <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="hs hs-r" style="--x:69.9%;--y:72.8%">
+          <button class="hs-dot" aria-expanded="false" aria-label="About the titanium implant"><i></i></button>
+          <div class="hs-card"><small>04 · Rebuild</small><b>Titanium implant</b><p>A permanent root that chews like your own tooth. From $1,899.</p><button class="hs-cta" data-book="Dental implant">Book a consult <i class="bt-ar"></i></button></div>
+        </div>
+      </div>
+      <svg class="hm-svg" viewBox="0 0 400 560" aria-hidden="true">
+        <defs>
+          <radialGradient id="gE" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3f6fa"/><stop offset=".85" stop-color="#d7e1ee"/><stop offset="1" stop-color="#b9c8dc"/></radialGradient>
+          <linearGradient id="gC" x1="0" x2="1"><stop offset="0" stop-color="#5b6879"/><stop offset=".18" stop-color="#d9e1ea"/><stop offset=".32" stop-color="#fff"/><stop offset=".5" stop-color="#8c99aa"/><stop offset=".68" stop-color="#eef2f6"/><stop offset=".86" stop-color="#7b889a"/><stop offset="1" stop-color="#4a5566"/></linearGradient>
+          <linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="fB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="fSh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+          <clipPath id="cC"><path d="M62 150C52 66 128 34 166 66c20 17 48 17 68 0 38-32 114 0 104 84-7 62-30 104-40 146-6 24-190 24-196 0-10-42-33-84-40-146z"/></clipPath>
+        </defs>
+        <ellipse cx="200" cy="540" rx="120" ry="14" fill="#1f4f8a" opacity=".28" filter="url(#fSh)"/>
+        <g class="hs-float">
+          <path d="M128 326h144l-10 46H138z" fill="url(#gC)"/>
+          <path d="M136 372h128l-16 150c-2 14-14 22-48 22s-46-8-48-22z" fill="url(#gC)"/>
+          <g stroke="#3f4a59" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"><path d="M138 392l124-10M140 418l120-10M143 444l114-10M146 470l108-10M149 496l102-10M153 520l94-8"/></g>
+          <g stroke="#fff" stroke-opacity=".7" stroke-width="2"><path d="M140 386l122-10M142 412l118-10M145 438l112-10M148 464l106-10M151 490l100-10"/></g>
+          <rect x="122" y="314" width="156" height="18" rx="9" fill="url(#gC)"/>
+          <path d="M62 150C52 66 128 34 166 66c20 17 48 17 68 0 38-32 114 0 104 84-7 62-30 104-40 146-6 24-190 24-196 0-10-42-33-84-40-146z" fill="url(#gE)"/>
+          <g clip-path="url(#cC)">
+            <ellipse cx="130" cy="120" rx="42" ry="70" fill="#fff" opacity=".9" filter="url(#fB)"/>
+            <ellipse cx="250" cy="96" rx="26" ry="18" fill="#fff" opacity=".95" filter="url(#fB)"/>
+            <rect class="hs-shine" x="-160" y="-40" width="90" height="420" fill="url(#gS)" transform="rotate(18)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-txt" id="heroTxt">
+      <h1 class="hero-h"><span class="hl">Restore</span><span class="hl">Your True</span><span class="hl">Smile <span class="hero-av" aria-hidden="true"><b>SM</b><b>JR</b><b>+2k</b></span></span></h1>
+      <p class="hero-p">Using <strong>advanced technology</strong>, we deliver complete treatment for a <strong>healthy, confident smile</strong>, priced before we start.</p>
+      <div class="hero-btns">
+        <button class="bt bt-lime bt-lg mag" data-book>Book your visit <i class="bt-ar"></i></button>
+        <a class="bt bt-glass bt-lg" href="#pricing">Estimate my cost</a>
+      </div>
+    </div>
+
+    <div class="hero-pt">
+      <figure class="pic hero-ptimg"><img src="img/patient.jpg" alt="Happy patient celebrating her new smile" onerror="phx(this)"></figure>
+      <div class="hero-stat"><b>98%</b><span>loyal dental<br>patients</span></div>
+    </div>
+
+    <button class="ring mag" data-book aria-label="Book your consultation">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rc" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><text><textPath href="#rc">BOOK YOUR CONSULTATION · BOOK YOUR CONSULTATION ·</textPath></text></svg>
+      <i class="ring-ar"></i>
+    </button>
+
+    <button class="hero-slot" data-book><i></i><span>Next free slot</span><b id="heroSlot">Today</b><u id="heroLeft"></u></button>
+    <div class="hero-flash" id="heroFlash"></div>
+  </div>
+</section>
+
+<!-- 2 INSIDE THE TOOTH (pinned layers) -->
+<section class="ins" id="inside">
+  <div class="ins-pin" id="insPin">
+    <div class="ins-l">
+      <div class="ins-head">
+        <p class="kick">Inside your tooth</p>
+        <h2 class="h2 sp">Every layer, <em>cared for.</em></h2>
+      </div>
+      <div class="ins-arc" id="insArc">
+        <svg class="in-svg" viewBox="0 0 640 600" aria-hidden="true">
+          <defs><linearGradient id="inGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ee"/><stop offset="1" stop-color="#2f6cb5"/></linearGradient></defs>
+          <path class="in-guide" d="M200 30 A270 270 0 0 1 200 570"/>
+          <path class="in-track" d="M200 70 A230 230 0 0 1 200 530"/>
+          <path class="in-fill" id="inFill" d="M200 70 A230 230 0 0 1 200 530"/>
+          <circle class="in-dot" id="inDot" cx="430" cy="300" r="9"/>
+        </svg>
+        <div class="in-core">
+          <div class="ins-steps" id="insSteps">
+            <article class="is on" data-l="0"><span class="is-n">01</span><h3>Enamel</h3><p>The hard, white outer shell. Stains, chips and wear show up here first.</p><div class="is-tags"><span>Whitening</span><span>Veneers</span><span>Bonding</span></div></article>
+            <article class="is" data-l="1"><span class="is-n">02</span><h3>Dentin &amp; pulp</h3><p>The living core with nerves. Cavities that reach here cause the ache you feel.</p><div class="is-tags"><span>Fillings</span><span>Root canal</span><span>Crowns</span></div></article>
+            <article class="is" data-l="2"><span class="is-n">03</span><h3>Root &amp; bone</h3><p>The anchor in your jaw. A lost tooth can be rebuilt from the root up.</p><div class="is-tags"><span>Implants</span><span>Gum care</span><span>Bone graft</span></div></article>
+          </div>
+        </div>
+          <button type="button" class="in-node" data-go="0" style="--a:-60deg"><i>01</i><span>Enamel</span></button>
+          <button type="button" class="in-node" data-go="1" style="--a:0deg"><i>02</i><span>Dentin &amp; pulp</span></button>
+          <button type="button" class="in-node" data-go="2" style="--a:60deg"><i>03</i><span>Root &amp; bone</span></button>
+      </div>
+    </div>
+    <div class="ins-r">
+      <div class="ins-fig" id="insFig">
+        <div class="ins-zoom" id="insZoom">
+          <figure class="pic ins-img"><img src="img/tooth-cut.jpg" alt="Cross-section of a tooth" onerror="phx(this)"></figure>
+          <div class="pin pin-0" data-l="0"><i></i><span>Enamel</span></div>
+          <div class="pin pin-1" data-l="1"><i></i><span>Dentin &amp; pulp</span></div>
+          <div class="pin pin-2" data-l="2"><i></i><span>Root</span></div>
+        </div>
+        <span class="ins-cap"><b id="insCapN">01</b><span id="insCapT">Enamel</span></span>
+      </div>
+      <div class="ins-cta">
+        <p class="ins-q">Something hurting or looking off?</p>
+        <button class="bt bt-ink mag" data-book>Get it checked <i class="bt-ar"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2b STORY: from toothache to smile (scroll-driven character) -->
+<section class="sy" id="story">
+  <div class="sy-pin" id="syPin">
+    <div class="sy-panel" id="syPanel">
+      <div class="sy-txt">
+        <p class="kick">From ouch to wow</p>
+        <h2 class="h2 sp">One visit can <em>change the week.</em></h2>
+        <div class="sy-big" id="syBig">
+          <article class="sy-st on"><span>Sunday, 11 pm</span><b>Ouch. That throbbing won't stop.</b><p>A cracked molar and no idea who's open tomorrow.</p></article>
+          <article class="sy-st"><span>11:04 pm</span><b>Booked in 60 seconds.</b><p>Online booking shows a same-day emergency slot and the price up front.</p></article>
+          <article class="sy-st"><span>Monday, 9:30 am</span><b>Fixed in one gentle visit.</b><p>Numbing first, a quick 3D scan, and a same-day crown. No pain, no rush.</p></article>
+          <article class="sy-st"><span>Monday, 11 am</span><b>Smiling again.</b><p>Back at work by lunch, and finally sleeping through the night.</p></article>
+        </div>
+        <div class="sy-cta"><button class="bt bt-ink mag" data-book="Toothache / emergency">Get out of pain today <i class="bt-ar"></i></button><span>Same-day slots, every weekday.</span></div>
+      </div>
+      <div class="sy-stage">
+        <div class="sy-frame" id="syFrame">
+          <svg class="sy-svg" id="sySvg" viewBox="0 0 400 440" role="img" aria-label="A patient going from toothache to a happy smile">
+        <defs>
+          <radialGradient id="syCheek" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a5f" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a5f" stop-opacity="0"/></radialGradient>
+          <radialGradient id="syBlush" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8f8f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8f8f" stop-opacity="0"/></radialGradient>
+          <clipPath id="syMouthClip"><path id="syMouthClipPath" d="M168 250 Q200 262 232 250 Q200 292 168 250Z"/></clipPath>
+        </defs>
+        <circle id="syBg" cx="200" cy="225" r="185" fill="#f9dede"/>
+        <g id="syBolts" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M318 150l14-10-4 16 16-6"/><path d="M330 214l18 2-12 10 18 6"/><path d="M300 104l6-18 6 14 8-16"/>
+        </g>
+        <g id="sySpark" fill="#fff">
+          <path d="M80 110l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M326 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M332 260l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M62 250l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>
+        <path d="M70 440c8-70 60-112 130-112s122 42 130 112z" fill="#6FA3DC"/>
+        <path d="M150 336c12 22 30 34 50 34s38-12 50-34" fill="none" stroke="#5a8fc9" stroke-width="6" stroke-linecap="round"/>
+        <rect x="178" y="282" width="44" height="58" rx="18" fill="#e9b48e"/>
+        <ellipse cx="108" cy="200" rx="16" ry="24" fill="#f0bf98"/><ellipse cx="292" cy="200" rx="16" ry="24" fill="#f0bf98"/>
+        <ellipse cx="200" cy="196" rx="94" ry="110" fill="#f6caa4"/>
+        <path d="M104 182c-6-62 36-104 96-104s104 40 96 104c-14-30-40-50-72-56-24 16-70 22-120 56z" fill="#3b2a20"/>
+        <circle id="syCheekR" cx="252" cy="236" r="34" fill="url(#syCheek)"/>
+        <circle class="sy-blush" cx="146" cy="236" r="24" fill="url(#syBlush)"/><circle class="sy-blush" cx="254" cy="236" r="24" fill="url(#syBlush)"/>
+        <g id="syEyes" fill="#1d2433">
+          <ellipse id="syEyeL" cx="164" cy="194" rx="9" ry="10"/><ellipse id="syEyeR" cx="236" cy="194" rx="9" ry="10"/>
+        </g>
+        <g id="syHappyEyes" fill="none" stroke="#1d2433" stroke-width="5" stroke-linecap="round"><path d="M152 198q12-14 24 0"/><path d="M224 198q12-14 24 0"/></g>
+        <path id="syTear" d="M158 212c4 8 8 12 8 17a8 8 0 0 1-16 0c0-5 4-9 8-17z" fill="#8fc3ff"/>
+        <path id="syBrowL" d="M148 166 L180 162" stroke="#3b2a20" stroke-width="7" stroke-linecap="round"/>
+        <path id="syBrowR" d="M220 162 L252 166" stroke="#3b2a20" stroke-width="7" stroke-linecap="round"/>
+        <path d="M200 200c-4 14-8 24-2 28 4 2 8 1 10-1" fill="none" stroke="#d99a74" stroke-width="4" stroke-linecap="round"/>
+        <path id="syMouth" d="M176 256 Q200 238 224 256" fill="none" stroke="#7a2e2e" stroke-width="6" stroke-linecap="round"/>
+        <g id="sySmile">
+          <path id="sySmileFill" d="M168 250 Q200 262 232 250 Q200 292 168 250Z" fill="#7a2e2e"/>
+          <g clip-path="url(#syMouthClip)"><rect x="160" y="246" width="80" height="16" fill="#fff"/><path d="M188 250v14M200 252v14M212 250v14" stroke="#e8edf3" stroke-width="2"/></g>
+        </g>
+        <g id="syHand">
+          <path d="M286 320c-6-40 4-86 -10-112-8-14 2-26 14-20 10 5 12 18 16 30l6-26c3-12 18-10 18 2l-2 30 8-22c4-10 18-6 16 6l-8 34c-4 30-10 58-10 82z" fill="#f0bf98"/>
+          <path d="M268 330l64 10-6 100h-70z" fill="#6FA3DC"/>
+        </g>
+      </svg>
+          <img class="sy-ph" src="img/story-1.jpg" alt="Woman holding her cheek in tooth pain at night" onerror="this.hidden=true">
+          <img class="sy-ph" src="img/story-2.jpg" alt="Woman booking a dental visit on her phone" onerror="this.hidden=true">
+          <img class="sy-ph" src="img/story-3.jpg" alt="Relaxed patient in the dental chair with the dentist" onerror="this.hidden=true">
+          <img class="sy-ph" src="img/story-4.jpg" alt="Woman smiling with a bright, healthy smile" onerror="this.hidden=true">
+          <div class="sy-meter"><span>Pain</span><div class="sy-mtr"><i id="syMeter"></i></div><b id="syPain">9/10</b></div>
+        </div>
+      </div>
+      <ol class="sy-line" id="sySteps">
+        <span class="sy-track"><i id="syTrack"></i></span>
+        <li class="on"><button type="button" data-go="0"><i>01</i><span>Sunday, 11 pm</span><b>Ouch</b></button></li>
+        <li><button type="button" data-go="1"><i>02</i><span>11:04 pm</span><b>Booked in 60 seconds</b></button></li>
+        <li><button type="button" data-go="2"><i>03</i><span>Monday, 9:30 am</span><b>Fixed in one gentle visit</b></button></li>
+        <li><button type="button" data-go="3"><i>04</i><span>Monday, 11 am</span><b>Smiling again</b></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 TREATMENTS (stacking cards) -->
+<section class="tr" id="treatments">
+  <div class="tr-pin" id="trPin">
+    <div class="wrap tr-top">
+      <div class="tr-head">
+      <p class="kick">Treatments</p>
+      <h2 class="h2 sp">Six ways to a <em>better smile.</em></h2>
+      </div>
+      <div class="tr-ctl">
+        <p class="tr-count" aria-live="polite"><span class="tr-cur" id="trCur">01</span><span class="tr-of">/ 06</span></p>
+        <div class="tr-nav">
+          <button type="button" class="tr-btn" id="trPrev" aria-label="Previous treatment"><i class="bt-ar"></i></button>
+          <button type="button" class="tr-btn" id="trNext" aria-label="Next treatment"><i class="bt-ar"></i></button>
+        </div>
+        <div class="tr-prog"><i id="trBar"></i></div>
+      </div>
+    </div>
+    <div class="tr-arc" id="trArc">
+      <article class="ac on" data-i="0" tabindex="0" aria-label="Checkups and cleaning">
+        <figure class="pic ac-img"><img src="img/clinic-room.jpg" alt="Bright modern treatment room" loading="lazy" onerror="phx(this)"></figure>
+        <span class="ac-cat">Preventive</span>
+        <h3 class="ac-t">Checkups &amp; cleaning</h3>
+        <span class="ac-go" aria-hidden="true"><i class="bt-ar"></i></span>
+      </article>
+      <article class="ac" data-i="1" tabindex="0" aria-label="Teeth whitening">
+        <figure class="pic ac-img"><img src="img/t-whitening.jpg" alt="Patient during LED teeth whitening" loading="lazy" onerror="phx(this)"></figure>
+        <span class="ac-cat">Cosmetic</span>
+        <h3 class="ac-t">Teeth whitening</h3>
+        <span class="ac-go" aria-hidden="true"><i class="bt-ar"></i></span>
+      </article>
+      <article class="ac" data-i="2" tabindex="0" aria-label="Dental implants">
+        <figure class="pic ac-img"><img src="img/t-implant.jpg" alt="Dental implant model" loading="lazy" onerror="phx(this)"></figure>
+        <span class="ac-cat">Restorative</span>
+        <h3 class="ac-t">Dental implants</h3>
+        <span class="ac-go" aria-hidden="true"><i class="bt-ar"></i></span>
+      </article>
+      <article class="ac" data-i="3" tabindex="0" aria-label="Clear aligners">
+        <figure class="pic ac-img"><img src="img/t-aligners.jpg" alt="Clear aligner tray" loading="lazy" onerror="phx(this)"></figure>
+        <span class="ac-cat">Orthodontics</span>
+        <h3 class="ac-t">Clear aligners</h3>
+        <span class="ac-go" aria-hidden="true"><i class="bt-ar"></i></span>
+      </article>
+      <article class="ac" data-i="4" tabindex="0" aria-label="Porcelain veneers">
+        <figure class="pic ac-img"><img src="img/t-veneers.jpg" alt="Porcelain veneers on a tray" loading="lazy" onerror="phx(this)"></figure>
+        <span class="ac-cat">Cosmetic</span>
+        <h3 class="ac-t">Porcelain veneers</h3>
+        <span class="ac-go" aria-hidden="true"><i class="bt-ar"></i></span>
+      </article>
+      <article class="ac" data-i="5" tabindex="0" aria-label="Kids dentistry">
+        <figure class="pic ac-img"><img src="img/t-kids.jpg" style="object-position:62% 45%" alt="Child high-fiving the dentist in the dental chair" loading="lazy" onerror="phx(this)"></figure>
+        <span class="ac-cat">Family</span>
+        <h3 class="ac-t">Kids dentistry</h3>
+        <span class="ac-go" aria-hidden="true"><i class="bt-ar"></i></span>
+      </article>
+    </div>
+    <div class="wrap tr-info" id="trInfo" aria-live="polite">
+        <div class="ti on">
+          <div class="ti-l"><span class="ti-n">01 · Preventive</span><h3>Checkups &amp; cleaning</h3><p>A full exam, digital x-rays and a gentle hygiene clean. Every photo is shown to you, so you see what we see.</p></div>
+          <ul class="ti-chips"><li><b>60 min</b>visit</li><li><b>100%</b>covered by most PPO</li></ul>
+          <div class="ti-r"><a class="ti-more" href="treatment.html?t=checkup">Full details →</a><span class="tc-pr">from <b>$99</b></span><button class="bt bt-ink" data-book="Checkup & cleaning">Book a checkup <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="ti">
+          <div class="ti-l"><span class="ti-n">02 · Cosmetic</span><h3>Teeth whitening</h3><p>In-chair LED whitening, up to eight shades brighter in a single visit, plus custom trays to keep it.</p></div>
+          <ul class="ti-chips"><li><b>90 min</b>one visit</li><li><b>8</b>shades brighter</li></ul>
+          <div class="ti-r"><a class="ti-more" href="treatment.html?t=whitening">Full details →</a><span class="tc-pr">from <b>$299</b></span><button class="bt bt-ink" data-book="Teeth whitening">Book whitening <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="ti">
+          <div class="ti-l"><span class="ti-n">03 · Restorative</span><h3>Dental implants</h3><p>A titanium root with a porcelain crown that looks, feels and works like your own tooth, placed with 3D guidance.</p></div>
+          <ul class="ti-chips"><li><b>25+ yrs</b>typical lifespan</li><li><b>0%</b>financing</li></ul>
+          <div class="ti-r"><a class="ti-more" href="treatment.html?t=implants">Full details →</a><span class="tc-pr">from <b>$1,899</b></span><button class="bt bt-ink" data-book="Dental implant">Book a consult <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="ti">
+          <div class="ti-l"><span class="ti-n">04 · Orthodontics</span><h3>Clear aligners</h3><p>Nearly invisible trays that straighten teeth in 6 to 18 months. See your final smile in 3D before you start.</p></div>
+          <ul class="ti-chips"><li><b>Free</b>3D scan</li><li><b>6–18</b>months</li></ul>
+          <div class="ti-r"><a class="ti-more" href="treatment.html?t=aligners">Full details →</a><span class="tc-pr">from <b>$2,990</b></span><button class="bt bt-ink" data-book="Clear aligners">Get my free scan <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="ti">
+          <div class="ti-l"><span class="ti-n">05 · Cosmetic</span><h3>Porcelain veneers</h3><p>Thin porcelain shells that fix chips, gaps and deep stains. Designed with you on screen before anything is made.</p></div>
+          <ul class="ti-chips"><li><b>2</b>visits</li><li><b>15+ yrs</b>stain-proof</li></ul>
+          <div class="ti-r"><a class="ti-more" href="treatment.html?t=veneers">Full details →</a><span class="tc-pr">from <b>$950</b> / tooth</span><button class="bt bt-ink" data-book="Porcelain veneers">Design my smile <i class="bt-ar"></i></button></div>
+        </div>
+        <div class="ti">
+          <div class="ti-l"><span class="ti-n">06 · Family</span><h3>Kids dentistry</h3><p>Calm, playful visits from age one. Sealants and fluoride stop cavities before they start.</p></div>
+          <ul class="ti-chips"><li><b>Age 1+</b>first visit</li><li><b>Parents</b>stay in the room</li></ul>
+          <div class="ti-r"><a class="ti-more" href="treatment.html?t=kids">Full details →</a><span class="tc-pr">from <b>$79</b></span><button class="bt bt-ink" data-book="Kids checkup">Book for my child <i class="bt-ar"></i></button></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 RESULTS (scroll wipe) -->
+<section class="rs" id="results">
+  <div class="rs-pin" id="rsPin">
+    <div class="rs-txt">
+      <p class="kick kick-w">Real results</p>
+      <h2 class="h2 sp">From stains <em>to shine.</em></h2>
+      <p class="rs-lead">Real patient, real photos. Whitening plus two porcelain veneers, finished in two visits. Scroll to watch the shade climb.</p>
+      <dl class="rs-meta">
+        <div><dt>Treatment</dt><dd>Whitening + 2 veneers</dd></div>
+        <div><dt>Time</dt><dd>2 visits</dd></div>
+        <div><dt>Brighter</dt><dd><span id="rsShade">0</span> shades</dd></div>
+      </dl>
+      <div class="hm-row"><button class="bt bt-lime mag" data-book="Teeth whitening">Get my smile plan <i class="bt-ar"></i></button><a class="hm-more hm-more-w" href="gallery.html">See all results →</a></div>
+    </div>
+    <div class="rs-gauge" id="rsGauge">
+      <svg class="gz" id="gz" viewBox="0 0 640 400" role="img" aria-label="Shade gauge from stained to white, with before and after smile photos">
+        <defs>
+          <clipPath id="gzHalf"><path d="M140 340 A180 180 0 0 1 500 340 Z"/></clipPath>
+          <clipPath id="gzWipe"><rect id="gzWipeR" x="140" y="150" width="0" height="200"/></clipPath>
+          <radialGradient id="gzGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#dff1ff" stop-opacity=".55"/><stop offset="1" stop-color="#9cc8ff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle id="gzBurst" cx="588" cy="340" r="90" fill="url(#gzGlow)"/>
+        <g id="gzTicks"></g>
+        <g id="gzTeeth"></g>
+        <g clip-path="url(#gzHalf)">
+          <rect x="140" y="160" width="360" height="180" fill="#e9dcc0"/>
+          <image href="img/smile-before.jpg" x="110" y="128" width="420" height="315" preserveAspectRatio="xMidYMid slice"/>
+          <g clip-path="url(#gzWipe)"><image href="img/smile-after.jpg" x="110" y="128" width="420" height="315" preserveAspectRatio="xMidYMid slice"/></g>
+          <line id="gzSeam" x1="140" y1="160" x2="140" y2="340" stroke="#D9F36A" stroke-width="3"/>
+        </g>
+        <path class="gz-rim" d="M140 340 A180 180 0 0 1 500 340"/>
+        <g id="gzNeedle"><line x1="506" y1="340" x2="534" y2="340"/><circle cx="520" cy="340" r="10"/></g>
+        <g id="gzSpark" transform="translate(588 340)"><path d="M0-26C2-6 6-2 26 0 6 2 2 6 0 26-2 6-6 2-26 0-6-2-2-6 0-26z"/></g>
+        <text class="gz-end" x="62" y="372">Stained</text><text class="gz-end" x="578" y="372" text-anchor="end">Shine</text>
+      </svg>
+      <div class="gz-read"><small>Shade</small><b id="rsShadeLbl">A4</b><span><em id="gzPct">0</em> shades brighter</span></div>
+      <input type="range" class="rs-range" id="rsRange" min="0" max="100" value="0" aria-label="Compare before and after">
+    </div>
+  </div>
+</section>
+
+<!-- 5 PRICING: cost estimator -->
+<section class="pr" id="pricing">
+  <div class="wrap">
+    <div class="pr-head">
+      <p class="kick">Pricing</p>
+      <h2 class="h2 sp">Know your price <em>before</em> you sit down.</h2>
+      <p class="lead">Tick what you need. The estimate updates live, with your insurance applied.</p>
+    </div>
+    <div class="pr-grid">
+      <div class="pr-list" id="prList">
+        <label class="pi"><input type="checkbox" data-name="Checkup & cleaning" data-price="99" data-cov="1"><span class="pi-box"></span><span class="pi-t"><b>Checkup &amp; cleaning</b><small>Exam, x-rays, clean</small></span><span class="pi-p">$99</span></label>
+        <label class="pi"><input type="checkbox" data-name="Teeth whitening" data-price="299" data-cov="0"><span class="pi-box"></span><span class="pi-t"><b>Teeth whitening</b><small>In-chair + take-home trays</small></span><span class="pi-p">$299</span></label>
+        <label class="pi"><input type="checkbox" data-name="Tooth-colored filling" data-price="220" data-cov=".8" data-qty><span class="pi-box"></span><span class="pi-t"><b>Tooth-colored filling</b><small>Per tooth</small></span><span class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="More">+</button></span><span class="pi-p">$220</span></label>
+        <label class="pi"><input type="checkbox" data-name="Porcelain veneer" data-price="950" data-cov="0" data-qty><span class="pi-box"></span><span class="pi-t"><b>Porcelain veneers</b><small>Per tooth</small></span><span class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="More">+</button></span><span class="pi-p">$950</span></label>
+        <label class="pi"><input type="checkbox" data-name="Dental implant" data-price="1899" data-cov=".5" data-qty><span class="pi-box"></span><span class="pi-t"><b>Dental implant + crown</b><small>Per tooth</small></span><span class="qty"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="More">+</button></span><span class="pi-p">$1,899</span></label>
+        <label class="pi"><input type="checkbox" data-name="Clear aligners" data-price="2990" data-cov=".3"><span class="pi-box"></span><span class="pi-t"><b>Clear aligners</b><small>Full treatment</small></span><span class="pi-p">$2,990</span></label>
+      </div>
+      <aside class="rc" id="rc">
+        <div class="rc-top">
+          <span>Your estimate</span>
+          <label class="sw"><input type="checkbox" id="insOn" checked><i></i>PPO insurance</label>
+        </div>
+        <ul class="rc-lines" id="rcLines"><li class="rc-empty">Tick treatments on the left to see your price</li></ul>
+        <div class="rc-row"><span>Treatment total</span><b id="rcSub">$0</b></div>
+        <div class="rc-row rc-ins"><span>Insurance pays (est.)</span><b id="rcIns">−$0</b></div>
+        <p class="rc-why" id="rcWhy"></p>
+        <div class="rc-total"><span>You pay</span><b id="rcTot">$0</b></div>
+        <p class="rc-mo">or <b id="rcMo">$0</b>/month · 12 months · 0% interest</p>
+        <button class="bt bt-lime bt-lg rc-go" id="rcGo" data-book>Book with this plan <i class="bt-ar"></i></button>
+        <p class="rc-fine">Estimate only. Your exact price is confirmed at your visit.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 6 DOCTOR -->
+<section class="dr" id="doctor">
+  <div class="wrap">
+    <div class="dr-panel" id="drPanel">
+      <figure class="dr-img" id="drImg">
+        <img src="img/doctor.jpg" alt="Dr. Emily Carter, DDS" onerror="phx(this)">
+        <span class="dr-open"><i></i>Accepting new patients</span>
+      </figure>
+      <div class="dr-txt">
+        <p class="kick kick-w">Meet your dentist</p>
+        <p class="dr-q" id="drQ">“I tell every patient the same thing: you should understand your mouth as well as I do. No pressure, no jargon, no surprise bills.”</p>
+        <div class="dr-who">
+          <span class="dr-sig" id="drSig">Emily Carter</span>
+          <div><b>Dr. Emily Carter, DDS</b><span>Founder &amp; lead dentist</span></div>
+        </div>
+        <ul class="dr-cred"><li>UCLA School of Dentistry</li><li>18 years in practice</li><li>Implant &amp; cosmetic focus</li></ul>
+        <div class="dr-facts">
+          <div><b data-n="18">0</b><span>years practicing</span></div>
+          <div><b data-n="4000" data-plus>0</b><span>implants placed</span></div>
+          <div><b data-n="12" data-k>0</b><span>smiles treated</span></div>
+        </div>
+        <div class="hm-row"><button class="bt bt-lime mag" data-book>Book with Dr. Carter <i class="bt-ar"></i></button><a class="hm-more hm-more-w" href="about.html">Meet the whole team →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 CLINIC -->
+<section class="cl" id="clinic">
+  <div class="wrap cl-in">
+    <div class="cl-l">
+      <p class="kick">The clinic</p>
+      <h2 class="h2 sp">Built to feel <em>nothing</em> like a dentist.</h2>
+      <ol class="cl-list" id="clList">
+          <li class="on"><button type="button" data-i="0" aria-pressed="true"><span class="cl-n">01</span><span class="cl-t"><b>Daylight treatment rooms</b><small><span>Big windows and warm wood. No harsh overhead glare, no clinic smell.</span></small></span><i class="bt-ar"></i></button></li>
+          <li><button type="button" data-i="1" aria-pressed="false"><span class="cl-n">02</span><span class="cl-t"><b>Gag-free 3D scans</b><small><span>No goopy trays. A two-minute scan shows your teeth in 3D on screen.</span></small></span><i class="bt-ar"></i></button></li>
+          <li><button type="button" data-i="2" aria-pressed="false"><span class="cl-n">03</span><span class="cl-t"><b>Comfort-first chairs</b><small><span>Ceiling screens, warm blankets and noise-cancelling headphones.</span></small></span><i class="bt-ar"></i></button></li>
+          <li><button type="button" data-i="3" aria-pressed="false"><span class="cl-n">04</span><span class="cl-t"><b>Kid-friendly visits</b><small><span>Calm, playful first visits from age one. Parents stay in the room.</span></small></span><i class="bt-ar"></i></button></li>
+      </ol>
+      <div class="cl-foot">
+        <ul class="cl-facts"><li>Free parking</li><li>Mon–Fri 7–7</li><li>Sat 8–2</li></ul>
+        <button class="bt bt-ink mag" data-book>Visit us <i class="bt-ar"></i></button><a class="hm-more" href="contact.html">Hours &amp; directions →</a>
+      </div>
+    </div>
+    <div class="cl-stage" id="clStage">
+        <figure class="cl-shot on"><img src="img/clinic-room.jpg" alt="Treatment room with daylight" loading="lazy" onerror="phx(this)"></figure>
+        <figure class="cl-shot"><img src="img/clinic-scan.jpg" alt="Dentist taking a 3D intraoral scan" loading="lazy" onerror="phx(this)"></figure>
+        <figure class="cl-shot"><img src="img/t-whitening.jpg" alt="Patient relaxing in the dental chair" loading="lazy" onerror="phx(this)"></figure>
+        <figure class="cl-shot"><img src="img/t-kids.jpg" alt="Child high-fiving the dentist" loading="lazy" onerror="phx(this)"></figure>
+      <div class="cl-cap"><span id="clCapN">01</span><b id="clCapT">Daylight treatment rooms</b></div>
+      <div class="cl-prog" aria-hidden="true"><i id="clBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 REVIEWS (marquee rows) -->
+<section class="rv" id="reviews">
+  <div class="wrap rv-head">
+    <div class="rv-score"><b>4.9</b><span><i>★★★★★</i>1,200+ Google reviews</span></div>
+    <h2 class="h2 sp">Patients say it <em>better.</em></h2>
+  </div>
+  <div class="mq" data-dir="-1">
+    <div class="mq-t">
+      <figure class="rc2"><blockquote>“Hadn't seen a dentist in 9 years because of anxiety. They stopped every time I raised my hand. I actually look forward to cleanings now.”</blockquote><figcaption><span class="av"><img src="img/r1.jpg" alt="" onerror="this.remove()">SM</span><b>Sarah M.</b><small>Checkup</small></figcaption></figure>
+      <figure class="rc2"><blockquote>“Broke a front tooth on a Saturday, was seen the same morning. The implant looks better than the original.”</blockquote><figcaption><span class="av"><img src="img/r2.png" alt="" onerror="this.remove()">JR</span><b>James R.</b><small>Implant</small></figcaption></figure>
+      <figure class="rc2"><blockquote>“The cost estimate online was the exact number on my bill. Never had that before.”</blockquote><figcaption><span class="av"><img src="img/r3.png" alt="" onerror="this.remove()">PL</span><b>Priya L.</b><small>Veneers</small></figcaption></figure>
+    </div>
+  </div>
+  <div class="mq" data-dir="1">
+    <div class="mq-t">
+      <figure class="rc2"><blockquote>“Eight months of aligners and nobody noticed. The 3D preview at the start was exactly where I ended up.”</blockquote><figcaption><span class="av"><img src="img/r4.png" alt="" onerror="this.remove()">DK</span><b>Daniel K.</b><small>Aligners</small></figcaption></figure>
+      <figure class="rc2"><blockquote>“My 4-year-old asks when we're going back. That says everything.”</blockquote><figcaption><span class="av">AT</span><b>Amy T.</b><small>Kids</small></figcaption></figure>
+      <figure class="rc2"><blockquote>“Eight shades whiter in one afternoon. Zero sensitivity. Booked my sister in the same day.”</blockquote><figcaption><span class="av"><img src="img/r3.png" alt="" onerror="this.remove()">MG</span><b>Maria G.</b><small>Whitening</small></figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap rv-cta"><button class="bt bt-lime bt-lg mag" data-book>Join 12,000 happy smiles <i class="bt-ar"></i></button></div>
+</section>
+
+<!-- 9 FINAL CTA -->
+<section class="fn" id="book">
+  <div class="fn-box">
+    <div class="fn-grid">
+      <div class="fn-l">
+        <p class="kick kick-w">Ready when you are</p>
+        <h2 class="h2 sp fn-h" id="fnH">Your new smile starts <em>this week.</em></h2>
+        <p class="fn-p">Pick a time. Booking takes about a minute, and we text you a confirmation.</p>
+        <div class="fn-slots" id="fnSlots" aria-label="Next free appointments"></div>
+        <div class="fn-btns">
+          <button class="bt bt-lime bt-lg mag" data-book>Book a visit <i class="bt-ar"></i></button>
+          <a class="bt bt-glass bt-lg" href="tel:+16195550142">Call (619) 555-0142</a>
+        </div>
+      </div>
+      <div class="fn-r">
+        <figure class="fn-img" id="fnImg"><img src="img/cta.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/hero-tooth.jpg'"><canvas class="fn-fx" id="fnFx" aria-hidden="true"></canvas></figure>
+        <span class="fn-chip fn-chip-a"><i></i>Painless numbing</span>
+        <span class="fn-chip fn-chip-b"><i></i>Same-week visits</span>
+        <div class="fn-badge"><b>4.9</b><span><i>★★★★★</i>1,200+ Google reviews</span></div>
+      </div>
+    </div>
+    <div class="fn-info">
+      <a href="https://maps.google.com/?q=1840+Harbor+View+Dr+San+Diego+CA" target="_blank" rel="noopener"><small>Visit</small>1840 Harbor View Dr, San Diego <i class="bt-ar"></i></a>
+      <a href="tel:+16195550142"><small>Call</small>(619) 555-0142 <i class="bt-ar"></i></a>
+      <a href="mailto:hello@pearlwelldental.com?subject=Appointment%20question"><small>Email</small>hello@pearlwelldental.com <i class="bt-ar"></i></a>
+      <a href="contact.html"><small>Open</small>Mon–Fri 7–7 · Sat 8–2 <i class="bt-ar"></i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/layout.js?v=91"></script>
+<script src="js/core.js?v=79"></script>
+<script src="js/home.js?v=71"></script>
+</body>
+</html>
