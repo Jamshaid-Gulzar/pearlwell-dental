@@ -378,7 +378,10 @@
   trNext.addEventListener("click", () => goCard(trActive + 1));
   // side card: bring it to the centre; centre card: start booking that treatment
   arcCards.forEach((c, i) => {
-    const act = () => i === trActive ? $(".ti-r [data-book]", infos[i]).click() : goCard(i);
+    // the arrow always opens that treatment's page; the centre card opens it too, a side card slides to the centre
+    const go = $(".ac-go", c);
+    const act = () => i === trActive ? (location.href = go.href) : goCard(i);
+    go.addEventListener("click", e => e.stopPropagation());
     c.addEventListener("click", act);
     c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
   });
