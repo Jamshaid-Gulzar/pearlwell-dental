@@ -1069,3 +1069,6 @@ em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;letter
   .ti-r .ti-more{font-size:12.5px}
   .ti-r .tc-pr{font-size:12.5px}.ti-r .tc-pr b{font-size:20px}
 }
+
+/* the tooth section waits hidden until the hero scroll hands over (stops it flashing over the hero on reload) */
+.js .ins-head,.js .ins-arc,.js .ins-r{visibility:hidden}
