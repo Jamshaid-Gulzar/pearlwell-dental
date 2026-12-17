@@ -153,84 +153,9 @@
       .fromTo(".ins-head, .ins-arc, .ins-r", { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: .14, stagger: .03, ease: "power2.out" }, .83)
   });
 
-  /* ================= preloader ================= */
-  const noIntro = /nointro/.test(location.search) || reduce;
-  if (noIntro) { document.documentElement.classList.add("no-intro"); $("#pl").remove(); heroIn(); }
-  else {
-    lock(true);
-    // mouth-open frame sequence (img/loader/00-41.webp)
-    const pl = $("#pl"), cv = $("#plCv"), ctx = cv.getContext("2d");
-    const CLOSED = 1000, FPS = 30, COUNT = 42, imgs = [];
-    let loaded = 0, cur = 0, started = false, done = false;
-    const draw = i => {
-      const im = imgs[i];
-      if (!im || !im.complete || !im.naturalWidth) return;
-      const cw = cv.width, ch = cv.height;
-      // cover on landscape; on tall screens cap the crop so the whole mouth stays readable
-      const k = Math.min(Math.max(cw / im.naturalWidth, ch / im.naturalHeight), cw / im.naturalWidth * 1.8);
-      const w = im.naturalWidth * k, h = im.naturalHeight * k;
-      const x = (cw - w) / 2, y = (ch - h) / 2;
-      ctx.drawImage(im, x, y, w, h);
-      if (y > 0) { // letterboxed: feather the top/bottom edges into the black
-        const f = h * .22;
-        let g = ctx.createLinearGradient(0, y, 0, y + f);
-        g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g; ctx.fillRect(0, y - 1, cw, f + 1);
-        g = ctx.createLinearGradient(0, y + h, 0, y + h - f);
-        g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g; ctx.fillRect(0, y + h - f, cw, f + 1);
-      }
-    };
-    const size = () => {
-      const d = Math.min(devicePixelRatio || 1, 2);
-      cv.width = innerWidth * d; cv.height = innerHeight * d; draw(cur);
-    };
-    // dental progress bar: a toothbrush brushes the track clean, tools light up at each quarter
-    const plProg = { v: 0 }, plFill = $("#plFill"), plBrush = $("#plBrush"), plPct = $("#plPct"), plTools = $$(".pl-tools i");
-    const plDraw = () => {
-      const v = plProg.v;
-      plFill.style.transform = `scaleX(${v})`; plBrush.style.left = v * 100 + "%";
-      plPct.textContent = Math.round(v * 100) + "%";
-      plTools.forEach((t, k) => t.classList.toggle("on", v >= (k + 1) / 4 - .001));
-    };
-    const plTo = (v, d = .5) => gsap.to(plProg, { v: Math.max(v, plProg.v), duration: d, ease: "power2.out", overwrite: true, onUpdate: plDraw });
-    const finish = () => {
-      if (done) return; done = true;
-      plTo(1, .25);
-      pl.classList.add("zoom");
-      setTimeout(() => { pl.classList.add("out"); lock(false); heroIn(); }, 1000);
-      setTimeout(() => { removeEventListener("resize", size); pl.remove(); }, 1600);
-    };
-    const start = () => {
-      if (started) return; started = true;
-      plTo(.65, CLOSED / 1000);
-      setTimeout(() => {
-        pl.classList.add("play"); cv.classList.remove("pl-glow");
-        const t0 = performance.now();
-        const step = now => {
-          const f = Math.floor((now - t0) / 1000 * FPS);
-          if (f >= COUNT - 1) { cur = COUNT - 1; draw(cur); finish(); return; }
-          if (f !== cur) { cur = f; draw(cur); plTo(.65 + .35 * f / (COUNT - 1), .2); }
-          requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, CLOSED);
-    };
-    for (let i = 0; i < COUNT; i++) {
-      const im = new Image();
-      im.onload = im.onerror = () => {
-        loaded++;
-        if (!started) plTo(.55 * loaded / COUNT, .4);
-        if (i === 0) { size(); pl.classList.add("go"); }
-        if (loaded === COUNT) start();
-      };
-      im.src = `img/loader/${String(i).padStart(2, "0")}.webp`;
-      imgs.push(im);
-    }
-    addEventListener("resize", size);
-    setTimeout(start, 5000);   // slow connection: play with what has loaded
-    setTimeout(finish, 10000); // safety net
-  }
+  /* hero comes in straight away (the loading screen was removed) */
+  document.documentElement.classList.add("no-intro");
+  heroIn();
 
   /* ================= INSIDE THE TOOTH ================= */
   revealWords($(".ins-head .h2"), "top 12%", "#inside");
